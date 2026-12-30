@@ -10,7 +10,6 @@ import {
   X,
   ArrowRight,
   Pause,
-  CheckCircle2,
   Clock3,
   TriangleAlert,
   Inbox,
@@ -129,6 +128,7 @@ type EventRow = {
   reason: string | null;
   at: string;
 };
+let lastActor = "";
 function Drawer({
   o,
   close,
@@ -139,7 +139,7 @@ function Drawer({
   reload: () => Promise<void>;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [actor, name] = useState(sessionStorage.actor || "");
+  const [actor, name] = useState(lastActor);
   const [reason, explain] = useState("");
   const [holding, hold] = useState(false);
   const [error, fail] = useState("");
@@ -163,7 +163,7 @@ function Drawer({
         action: holding ? "hold" : o.stage === "ON_HOLD" ? "resume" : "advance",
         reason,
       });
-      sessionStorage.actor = actor;
+      lastActor = actor;
       hold(false);
       explain("");
       await reload();
@@ -288,7 +288,8 @@ function Operations() {
     reload().catch(() => fail("Could not load orders. Please refresh."));
   }, []);
   const chosen = orders.find((o) => o.reference === ref);
-  const rows = (top ? morning(orders) : orders).filter(
+  const ranked = top ? morning(orders) : orders;
+  const rows = ranked.filter(
     (o) =>
       (!stage || stage === o.stage) &&
       (!risk || risk === o.risk) &&
@@ -426,9 +427,7 @@ function Operations() {
                 <td>
                   <button>
                     {top &&
-                      morning(orders).findIndex(
-                        (x) => x.reference === o.reference,
-                      ) +
+                      ranked.findIndex((x) => x.reference === o.reference) +
                         1 +
                         " · "}
                     {o.reference}
