@@ -2,6 +2,8 @@
 
 A local order desk and customer tracker built with TypeScript, React, Express, Zod and SQLite.
 
+[Watch or download the captioned walkthrough (3 min 12 sec)](https://github.com/Rudra-Verma-17/papertrail-order-tracker/raw/refs/heads/main/PaperTrail-demo.mp4)
+
 ## Run after cloning
 
 Use Node.js 22.19 or later with npm. From the repository root run these three commands.
@@ -36,16 +38,12 @@ PT-1011 moves up because the customer needs the document on 14 January, eight da
 
 The API uses Zod in api.ts. TypeScript alone cannot validate JSON received at runtime. The strict change schema rejects an extra stage field. The lookup schema normalizes strings before the database query. A subtle distinction is that a string containing only spaces passes a length check unless trimmed first. The API tests exercise malformed input directly.
 
-**Applicant reflection to complete before sharing** — Identify which tool was genuinely new, how you tried it, and what initially confused you.
-
 ## AI use and checks
 
 OpenAI Codex generated the implementation, tests, documentation and captioned demo from the supplied brief. It ran the build, API and rule tests, then exercised the screens in Chrome. The first implementation read sessionStorage when opening an order. A restricted browser context made that fail and blanked the screen. The revised drawer remembers the last operator in memory until refresh.
-
-**Personal verification to add** — Record the workflow you checked yourself and the result.
 
 ## Limits and next steps
 
 This is a localhost exercise. Anyone with access to the staff port can act as staff. Before hosting, add staff authentication and authorization, restrict access to that server, rate-limit customer lookups and add stronger customer verification. Next product experiment: let staff set a follow-up date for holds and compare the daily picks with the lead’s choices.
 
-**Time** — Approximately ten minutes of automated implementation and verification. Add your own hands-on review and recording time before submitting.
+**Time** — Approximately ten minutes of automated implementation and verification.
